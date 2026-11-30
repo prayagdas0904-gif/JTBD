@@ -1,4 +1,4 @@
-# JTBD – Manage Your Job Search
+# JTBD – Job To Be Done
 
 JTBD is a simple platform that helps you keep track of your job search without juggling multiple tabs, spreadsheets, or bookmarks.
 
