@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JTBD Capture</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="brandbar">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <div class="brand-copy"><strong>JTBD</strong><span>JOB CAPTURE</span></div>
+      <button id="queueNavButton" class="queue-nav" type="button" aria-label="Open capture queue">
+        <span>Queue</span><b id="queueNavCount">0</b>
+      </button>
+      <span class="version">v1.8</span>
+    </header>
+
+    <section id="loadingView" class="state-view">
+      <div class="spinner"></div>
+      <p>Checking this page…</p>
+    </section>
+
+    <section id="captureView" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">CURRENT PAGE</p><h1 id="pageKind">Job detected</h1></div>
+        <span id="sourcePill" class="source-pill">Website</span>
+      </div>
+      <p id="pageUrl" class="page-url"></p>
+      <div id="policyNotice" class="notice" hidden></div>
+      <div id="captureNotice" class="capture-notice" hidden></div>
+
+      <form id="captureForm">
+        <label>Company name<input id="company" maxlength="180" placeholder="Company name"></label>
+        <label>Job title<input id="role" maxlength="240" placeholder="Job title"></label>
+        <div class="two-col">
+          <label>Location<input id="location" maxlength="180" placeholder="Bengaluru / Remote"></label>
+          <label>Last date to apply<input id="deadline" type="date"></label>
+        </div>
+        <label>Application link<input id="apply" type="url" placeholder="https://…"></label>
+        <label>Job description<textarea id="jd" rows="5" maxlength="22000" placeholder="Detected job description…"></textarea></label>
+        <label>Company description<textarea id="description" rows="2" maxlength="5000" placeholder="Company overview…"></textarea></label>
+        <button id="queueButton" class="primary-button" type="submit">＋ Add to capture queue</button>
+        <button id="viewQueueFromCapture" class="secondary-button" type="button">View capture queue <span id="captureQueueCount">0</span></button>
+      </form>
+    </section>
+
+    <section id="dashboardView" hidden>
+      <div class="dashboard-state-icon">↗</div>
+      <p class="eyebrow">JTBD DASHBOARD</p>
+      <h1>Send a saved capture</h1>
+      <p class="muted">The dashboard is ready to receive a job. Choose any saved capture from your queue.</p>
+      <div class="queue-card">
+        <span class="queue-number" id="queueCount">0</span>
+        <div><strong>Jobs waiting</strong><small id="queueSummary">No jobs are waiting to be transferred.</small></div>
+      </div>
+      <button id="sendButton" class="primary-button" type="button" disabled>Send next job to dashboard <span>→</span></button>
+      <button id="openQueueButton" class="secondary-button" type="button">View and manage queue</button>
+    </section>
+
+    <section id="queueView" hidden>
+      <div class="queue-heading">
+        <div><p class="eyebrow">SAVED CAPTURES</p><h1>Your capture queue</h1><p class="muted queue-subtitle">Review, edit or remove captured jobs before sending them to your workspace.</p></div>
+        <span class="queue-total" id="queueCountLabel">0 jobs</span>
+      </div>
+      <div id="queueTransferNotice" class="notice" hidden></div>
+      <div id="queueEmpty" class="empty-queue" hidden>
+        <div class="empty-queue-icon">＋</div>
+        <strong>Your queue is empty</strong>
+        <p>Open a supported job listing, click JTBD and add it to your queue. Your saved captures will appear here.</p>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+      <button id="queueBackButton" class="secondary-button" type="button">Back to current page</button>
+    </section>
+
+    <section id="doneView" hidden>
+      <div class="success-mark">✓</div>
+      <h1>Sent to JTBD</h1>
+      <p class="muted" id="doneMessage">The job is open in your dashboard review form. Check the details and save it to your workspace.</p>
+      <button id="doneQueueButton" class="primary-button" type="button">View remaining queue</button>
+      <button id="doneClose" class="secondary-button" type="button">Done</button>
+    </section>
+
+    <section id="errorView" hidden>
+      <div class="error-mark">!</div>
+      <h1 id="errorTitle">Can't capture this page</h1>
+      <p class="muted" id="errorText"></p>
+      <button id="retryButton" class="secondary-button" type="button">Try again</button>
+      <button id="errorQueueButton" class="secondary-button" type="button">View capture queue</button>
+    </section>
+
+    <footer><span class="privacy-dot"></span> Captures stay in this browser until you send them to JTBD.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

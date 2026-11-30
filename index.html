@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f6f3"><meta name="description" content="A simple personal job tracker"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css"><link rel="icon" type="image/png" href="./assets/jtbd-favicon.png"><title>JTBD — Job Application Tracker</title></head>
+<body><div class="app">
+<header class="topbar">
+  <div class="brand" aria-label="JTBD Job Application Tracker">
+    <img class="brand-logo" src="./assets/jtbd-logo.png" alt="" width="50" height="50">
+    <span class="brand-wordmark">JTBD</span>
+    <span class="brand-divider" aria-hidden="true"></span>
+    <span class="brand-descriptor">JOB APPLICATION TRACKER</span>
+  </div>
+  <div class="head-actions">
+    <button class="btn header-btn" id="importBtn" type="button"><span class="btn-icon" aria-hidden="true">↓</span> Import (CSV)</button>
+    <button class="btn header-btn" id="exportBtn" type="button"><span class="btn-icon upload-icon" aria-hidden="true">↑</span> Export (CSV)</button>
+    <div class="header-more">
+      <button class="more-button" id="headerMenuButton" type="button" aria-label="More options" aria-haspopup="true" aria-expanded="false">•••</button>
+      <div class="header-menu" id="headerMenu" role="menu">
+        <button type="button" role="menuitem" data-header-action="manual">Add job manually</button>
+        <button type="button" role="menuitem" class="delete-action" data-header-action="clear">Clear workspace</button>
+      </div>
+    </div>
+    <input id="fileInput" type="file" accept=".csv,.xlsx,.xls" hidden>
+  </div>
+</header>
+<main>
+  <section class="welcome">
+    <svg class="hero-wave" viewBox="0 0 620 270" aria-hidden="true"><path d="M-25 227 C95 227 85 126 195 126 S294 210 387 137 S435 21 520 21 S600 69 650 -4" fill="none" stroke="#dff6b6" stroke-width="57" stroke-linecap="round"/></svg>
+    <div class="hero-copy">
+      <h2>Keep every opportunity in one place.</h2>
+      <p class="sub">Track, organize and manage your job applications effortlessly.</p>
+    </div>
+    <div class="stats" aria-label="Application summary">
+      <div class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13" rx="2"/><path d="M8 7V5.3A1.8 1.8 0 0 1 9.8 3.5h4.4A1.8 1.8 0 0 1 16 5.3V7M3.5 12h17M10 12v2h4v-2"/></svg></span><div><strong id="totalCount">0</strong><span>Total Applications</span></div></div>
+      <div class="stat-card"><span class="stat-icon lightning" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 2.5 5 13h6l-.5 8.5L19 10h-6l.5-7.5Z"/></svg></span><div><strong id="inProgressCount">0</strong><span>In Progress</span></div></div>
+      <div class="stat-card"><span class="stat-icon checkmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span><div><strong id="interviewCount">0</strong><span>Offers / Interviews</span></div></div>
+    </div>
+  </section>
+
+  <section class="add-panel">
+    <div class="add-copy"><h3>Add a job</h3><p>Paste a job posting link and let JTBD<br class="desktop-break"> fill in the details for you.</p></div>
+    <form id="urlForm" class="url-form">
+      <div class="url-row">
+        <label class="url-input" for="jobUrl"><span aria-hidden="true">↗</span><input id="jobUrl" type="url" placeholder="Paste job URL here (e.g. careers.company.com/job/12345)" required></label>
+        <button class="btn primary add-job-btn" id="addJobBtn" type="submit"><b aria-hidden="true">＋</b> Add Job</button>
+      </div>
+      <p class="hint" id="urlHint">JTBD will read the public job page and pre-fill the details for you. Review before saving.</p>
+    </form>
+  </section>
+
+  <section class="workspace">
+    <div class="workspace-head">
+      <div class="workspace-title"><h3>Your Workspace</h3><p>All your job applications, organized by company.</p></div>
+      <div class="toolbar">
+        <label class="search" for="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="Search jobs, companies..."></label>
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="">All Status</option><option value="To apply">Saved</option><option value="Assessment">In Progress</option><option value="Applied">Applied</option><option value="Interview">Interview</option><option value="Offer">Offer</option><option value="Rejected">Rejected</option>
+        </select>
+        <select id="sortBy" aria-label="Sort applications"><option value="updated">Sort: Latest</option><option value="company">Sort: Company</option><option value="deadline">Sort: Deadline</option></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="company-heading">Company <span aria-hidden="true">⌃</span></th><th>Job Title</th><th>Location</th><th>Status</th><th>Applied On</th><th>Deadline</th><th class="actions-heading"></th></tr></thead>
+        <tbody id="jobsBody"></tbody>
+      </table>
+      <div class="empty" id="empty"><div class="empty-icon">▤</div><h3>Your workspace is ready</h3><p>Paste a job link above or import your existing spreadsheet to get started.</p><button class="btn outline" id="emptyAdd">＋ Add your first job</button></div>
+    </div>
+  </section>
+  <footer><span>JTBD · JOB APPLICATION TRACKER</span><span><i class="dot"></i> Saved in this browser <span class="sep">·</span> Export CSV regularly to keep a backup</span></footer>
+</main></div>
+<div class="overlay" id="modal"><div class="dialog"><div class="dialog-head"><div><p class="eyebrow">JOB RECORD</p><h3 id="modalTitle">Add a job</h3></div><button class="close" id="closeModal">×</button></div><div class="extract-note" id="extractNote" hidden>✦ Details were detected from the job page. Review the fields before saving.</div><form id="jobForm"><input type="hidden" id="jobId"><input type="hidden" id="fDraftId"><input type="hidden" id="fSourcePlatform"><label>Job posting URL<input id="fUrl" type="url" placeholder="https://…"></label><div class="two"><label>Company name *<input id="fCompany" required placeholder="e.g. Acme Technologies"></label><label>Job title *<input id="fRole" required placeholder="e.g. Business Analyst"></label></div><div class="two"><label>Location<input id="fLocation" placeholder="Bengaluru / Remote"></label><label>Last date to apply<input id="fDeadline" type="date"></label></div><div class="two"><label>Application status<select id="fStatus"><option value="To apply">Saved</option><option value="Assessment">In Progress</option><option value="Applied">Applied</option><option value="Interview">Interview</option><option value="Offer">Offer</option><option value="Rejected">Rejected</option></select></label><label>Applied on<input id="fAppliedOn" type="date"></label></div><label>Application link<input id="fApply" type="url" placeholder="https://…"></label><label>Company description<textarea id="fDescription" rows="2" placeholder="What does the company do?"></textarea></label><label>Job description / notes<textarea id="fJd" rows="5" placeholder="Paste the job description, responsibilities and requirements…"></textarea></label><div class="dialog-actions"><button type="button" class="btn ghost" id="cancelModal">Cancel</button><button type="submit" class="btn primary">Save job</button></div></form></div></div>
+
+<div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+  <section class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="detail-topbar"><div><p class="eyebrow">JOB RECORD · VIEW MODE</p><span class="detail-top-note">Your saved opportunity</span></div><button class="close" id="closeDetail" type="button" aria-label="Close details">×</button></div>
+    <div class="detail-identity"><div class="detail-logo" id="detailInitial">J</div><div class="detail-title-wrap"><p id="detailCompany" class="detail-company">Company</p><h2 id="detailTitle">Job title</h2><div class="detail-subline" id="detailSubline"></div></div></div>
+    <div class="detail-meta" id="detailMeta"></div>
+    <nav class="detail-tabs" role="tablist" aria-label="Job record sections">
+      <button class="detail-tab active" type="button" role="tab" aria-selected="true" data-detail-tab="overview">Overview</button>
+      <button class="detail-tab" type="button" role="tab" aria-selected="false" data-detail-tab="jd">Job description</button>
+      <button class="detail-tab" type="button" role="tab" aria-selected="false" data-detail-tab="company">Company</button>
+    </nav>
+    <div class="detail-content">
+      <section class="detail-panel active" id="detailPanelOverview" data-detail-panel="overview">
+        <h3>Application details</h3>
+        <div class="detail-fields" id="detailFields"></div>
+      </section>
+      <section class="detail-panel" id="detailPanelJd" data-detail-panel="jd">
+        <div class="panel-heading"><div><p class="eyebrow">ROLE INFORMATION</p><h3>Job description</h3></div></div>
+        <div class="description-copy" id="detailJdText"></div>
+      </section>
+      <section class="detail-panel" id="detailPanelCompany" data-detail-panel="company">
+        <div class="panel-heading"><div><p class="eyebrow">ABOUT THE ORGANISATION</p><h3>Company description</h3></div></div>
+        <div class="description-copy" id="detailCompanyText"></div>
+      </section>
+    </div>
+    <div class="detail-footer"><span>Viewing saved job details</span><button class="btn outline" id="detailEdit" type="button">Edit listing</button></div>
+  </section>
+</div>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>

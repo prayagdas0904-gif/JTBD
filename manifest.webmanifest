@@ -1,0 +1,13 @@
+{
+  "name": "JTBD Job Tracker",
+  "short_name": "JTBD",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#c9f36a",
+  "description": "A simple personal job application tracker",
+  "icons": [
+    { "src": "./assets/jtbd-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/jtbd-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
