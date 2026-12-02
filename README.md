@@ -34,3 +34,5 @@ You can install JTBD manually on Chrome or Microsoft Edge.
 4. Click **Load unpacked**.
 5. Select the `extension` folder containing `manifest.json`.
 
+**WARNING:**
+Clearing the cache of your browser will result in losing all the saved opportunities within the dashboard
